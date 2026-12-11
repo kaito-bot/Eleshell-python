@@ -8,7 +8,7 @@ def main():
         command = input()
         if command in builtins:
             if command == "exit":
-                return
+                break
         print(f"{command}: command not found")
         pass
 
