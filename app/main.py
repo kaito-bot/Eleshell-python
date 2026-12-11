@@ -14,7 +14,7 @@ def main():
         elif command.startswith("type"):
             type_command = command[5:]
             if type_command in builtins:
-                print(f"{type_command}: is a shell builtin")
+                print(f"{type_command} is a shell builtin")
             else:
                 print(f"{type_command}: not found")
 
