@@ -20,12 +20,11 @@ def main():
             else:
                 # extract the paths from rnv variabe first
                 paths = os.environ.get("PATH").split(os.pathsep)
-                print("paths:,",paths)
                 flag = 0
                 for path in paths:
                    dirs = os.listdir(path)
                    if dirs:
-                    print("dirs",dirs)
+                    print("dirs",dirs,"in",path)
                     for dir in dirs:
                         file_path = os.path.join(path,dir)
                         #    print(file_path)
