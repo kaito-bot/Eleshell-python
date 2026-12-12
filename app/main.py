@@ -24,14 +24,17 @@ def main():
                 for path in paths:
                    dirs = os.listdir(path)
                    if dirs:
+                
                     print("dirs",dirs,"in",path)
                     for dir in dirs:
+
                         file_path = os.path.join(path,dir)
                         #    print(file_path)
                         if (os.path.splitext(dir) == type_command) and (os.path.isfile(file_path)) and  os.access(file_path, os.X_OK):
                             flag = 1
                             print(file_path)
-                    else:
+                    
+                   else:
                         print("else:",dirs)
                         if (os.path.isfile(dirs)):
                             print("program is reching here")
