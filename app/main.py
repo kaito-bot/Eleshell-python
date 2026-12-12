@@ -23,12 +23,15 @@ def main():
                 flag = 0
                 for path in paths:
                    dirs = os.listdir(path)
-                   for dir in dirs:
-                       file_path = os.path.join(path,dir)
-                    #    print(file_path)
-                       if (os.path.splitext(dir) == type_command) and (os.path.isfile(file_path)) and  os.access(file_path, os.X_OK):
-                           flag = 1
-                           print(file_path)
+                   if dirs:
+                    for dir in dirs:
+                        file_path = os.path.join(path,dir)
+                        #    print(file_path)
+                        if (os.path.splitext(dir) == type_command) and (os.path.isfile(file_path)) and  os.access(file_path, os.X_OK):
+                            flag = 1
+                            print(file_path)
+                    else:
+                        break
 
                 if flag==0:
                     print(f"{type_command}: not found")
