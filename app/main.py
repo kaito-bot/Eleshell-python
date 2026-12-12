@@ -20,7 +20,7 @@ def main():
             else:
                 # extract the paths from rnv variabe first
                 paths = os.environ.get("PATH").split(os.pathsep)
-                print("paths:,"paths)
+                print("paths:,",paths)
                 flag = 0
                 for path in paths:
                    dirs = os.listdir(path)
