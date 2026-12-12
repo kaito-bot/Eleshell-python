@@ -32,6 +32,7 @@ def main():
                             flag = 1
                             print(file_path)
                     else:
+                        print("else:",dirs)
                         if (os.path.isfile(dirs)):
                             print("program is reching here")
 
