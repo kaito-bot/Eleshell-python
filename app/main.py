@@ -32,7 +32,8 @@ def main():
                             flag = 1
                             print(file_path)
                     else:
-                        break
+                        if (os.path.isfile(dirs)):
+                            print("program is reching here")
 
                 if flag==0:
                     print(f"{type_command}: not found")
