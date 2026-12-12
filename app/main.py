@@ -1,6 +1,6 @@
 import sys
-
-
+import os
+from pathlib import Path
 def main():
     builtins = ["exit","echo","type"]
     while True:
@@ -15,8 +15,23 @@ def main():
             type_command = command[5:]
             if type_command in builtins:
                 print(f"{type_command} is a shell builtin")
+            
+
             else:
-                print(f"{type_command}: not found")
+                # extract the paths from rnv variabe first
+                paths = os.environ.get("PATH").split(os.pathsep)
+                flag = 0
+                for path in paths:
+                   dirs = os.listdir(path)
+                   for dir in dirs:
+                       file_path = os.path.join(path,dir)
+                    #    print(file_path)
+                       if (os.path.splitext(dir) == type_command) and (os.path.isfile(file_path)) and  os.access(file_path, os.X_OK):
+                           flag = 1
+                           print(file_path)
+
+                if flag==0:
+                    print(f"{type_command}: not found")
 
         else:
             print(f"{command}: command not found")
