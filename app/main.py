@@ -24,8 +24,7 @@ def main():
     while True:
         sys.stdout.write("$ ")
         command = input()
-        if command in builtins:
-            if command == "exit":
+        if command == "exit":
                 break
         elif command[0:4] == "echo":
             print(command[5:])
