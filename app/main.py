@@ -9,7 +9,7 @@ def find_executable(subcommand):
         if os.path.isfile(full_path) and  os.access(full_path, os.X_OK):
             
             return full_path
-    print(f"{subcommand}: not found")
+    return None
 
 def builtin_or_executable(command):
     subcommand = command[5:]
