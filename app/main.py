@@ -28,14 +28,14 @@ def main():
                    dirs = os.listdir(path)
                    if dirs:
                 
-                    print("dirs",dirs,"in",path)
+                    # print("dirs",dirs,"in",path)
                     for dir in dirs:
 
                         file_path = os.path.join(path,dir)
                         #    print(file_path)
                         if (os.path.splitext(dir)[0] == type_command) and (os.path.isfile(file_path)) and  os.access(file_path, os.X_OK):
                             flag = 1
-                            print(file_path)
+                            print("{type_command} is {file_path}")
                     
 
                 if flag==0:
