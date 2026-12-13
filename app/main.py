@@ -23,6 +23,8 @@ def main():
                 print("paths",paths)
                 flag = 0
                 for path in paths:
+                   if not os.path.exists(path):
+                       continue
                    dirs = os.listdir(path)
                    if dirs:
                 
@@ -31,7 +33,7 @@ def main():
 
                         file_path = os.path.join(path,dir)
                         #    print(file_path)
-                        if (os.path.splitext(dir) == type_command) and (os.path.isfile(file_path)) and  os.access(file_path, os.X_OK):
+                        if (os.path.splitext(dir)[0] == type_command) and (os.path.isfile(file_path)) and  os.access(file_path, os.X_OK):
                             flag = 1
                             print(file_path)
                     
