@@ -35,7 +35,7 @@ def main():
                         #    print(file_path)
                         if (os.path.splitext(dir)[0] == type_command) and (os.path.isfile(file_path)) and  os.access(file_path, os.X_OK):
                             flag = 1
-                            print("{type_command} is {file_path}")
+                            print(f"{type_command} is {file_path}")
                     
 
                 if flag==0:
