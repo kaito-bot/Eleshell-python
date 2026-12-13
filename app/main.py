@@ -20,7 +20,7 @@ def main():
             else:
                 # extract the paths from rnv variabe first
                 paths = os.environ.get("PATH").split(os.pathsep)
-                print("paths",paths)
+                # print("paths",paths)
                 flag = 0
                 for path in paths:
                    if not os.path.exists(path):
@@ -37,10 +37,6 @@ def main():
                             flag = 1
                             print(file_path)
                     
-                   else:
-                        print("else:",dirs)
-                        if (os.path.isfile(dirs)):
-                            print("program is reching here")
 
                 if flag==0:
                     print(f"{type_command}: not found")
