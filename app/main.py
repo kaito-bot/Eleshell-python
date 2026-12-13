@@ -1,7 +1,7 @@
 import sys
 import os
-from pathlib import Path
 
+builtins = ["exit","echo","type"]
 def find_executable(subcommand):
     paths = os.environ.get("PATH").split(os.pathsep)
     for path in paths:
@@ -11,9 +11,8 @@ def find_executable(subcommand):
             return full_path
     return None
 
-def builtin_or_executable(command):
-    subcommand = command[5:]
-    builtins = ["exit","echo","type"]
+def handle_type(command):
+    subcommand = command
     if subcommand in builtins:
         print(f"{subcommand} is a shell builtin")
     else:
@@ -27,16 +26,21 @@ def builtin_or_executable(command):
 def main():
     while True:
         sys.stdout.write("$ ")
-        command = input()
-        if command == "exit":
-                break
-        elif command[0:4] == "echo":
-            print(command[5:])
-        elif command.startswith("type"):
-             builtin_or_executable(command)
+        command = input().split(maxsplit=1)
+        cmd = command[0]
+        subcmd = command[1].strip()
+        if cmd == "exit":
+            break
+        elif cmd == "echo":
+            print(subcmd)
+        elif cmd =="type":
+             if len(command)>=2:
+                handle_type(subcmd)
+             else:
+                 continue
         else:
-            print(f"{command}: command not found")
-            pass
+            print(f"{cmd}: command not found")
+
 
 
 if __name__ == "__main__":
