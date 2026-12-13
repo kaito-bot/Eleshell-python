@@ -28,13 +28,14 @@ def main():
         sys.stdout.write("$ ")
         command = input().split(maxsplit=1)
         cmd = command[0]
-        subcmd = command[1].strip()
+        if len(command)==2:
+            subcmd = command[1].strip()
         if cmd == "exit":
             break
         elif cmd == "echo":
             print(subcmd)
         elif cmd =="type":
-             if len(command)>=2:
+             if len(command)==2:
                 handle_type(subcmd)
              else:
                  continue
