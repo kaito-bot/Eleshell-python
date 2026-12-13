@@ -11,9 +11,16 @@ def path_exists(subcommand):
             return
     print(f"{subcommand}: not found")
 
+def builtin_or_executable(command):
+    subcommand = command[5:]
+    builtins = ["exit","echo","type"]
+    if subcommand in builtins:
+        print(f"{subcommand} is a shell builtin")
+    else:
+        path_exists(subcommand)
+
 
 def main():
-    builtins = ["exit","echo","type"]
     while True:
         sys.stdout.write("$ ")
         command = input()
@@ -23,37 +30,7 @@ def main():
         elif command[0:4] == "echo":
             print(command[5:])
         elif command.startswith("type"):
-            subcommand = command[5:]
-            if subcommand in builtins:
-                print(f"{subcommand} is a shell builtin")
-            
-
-            else:
-                # # extract the paths from rnv variabe first
-                # paths = os.environ.get("PATH").split(os.pathsep)
-                # # print("paths",paths)
-                # flag = 0
-                # for path in paths:
-                #    if not os.path.exists(path):
-                #        continue
-                #    dirs = os.listdir(path)
-                #    if dirs:
-                
-                #     # print("dirs",dirs,"in",path)
-                #     for dir in dirs:
-
-                #         file_path = os.path.join(path,dir)
-                #         #    print(file_path)
-                #         if (os.path.splitext(dir)[0] == type_command) and (os.path.isfile(file_path)) and  os.access(file_path, os.X_OK):
-                #             flag = 1
-                #             print(f"{type_command} is {file_path}")
-                    
-
-                # if flag==0:
-                #     print(f"{type_command}: not found")
-                path_exists(subcommand)
-
-
+             builtin_or_executable(command)
         else:
             print(f"{command}: command not found")
             pass
