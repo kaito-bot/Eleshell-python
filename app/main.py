@@ -56,8 +56,7 @@ def main():
             if full_path:
                 # find a way to execute that executable on that path , and also pass the args that are present in subcmd
                 # print("command looks like this:",command)
-                res = subprocess.run(inp.split(),capture_output=True,text=True)
-                print(res.stdout.strip())
+                subprocess.run(inp.split())
 
             else:
                 print(f"{cmd}: command not found")
