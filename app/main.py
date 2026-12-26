@@ -54,7 +54,7 @@ def main():
             full_path = find_executable(cmd)
             if full_path:
                 # find a way to execute that executable on that path , and also pass the args that are present in subcmd
-                print("command looks like this:",command)
+                # print("command looks like this:",command)
                 res = subprocess.run(command,capture_output=True,text=True)
                 print(res.stdout)
 
