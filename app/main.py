@@ -26,7 +26,8 @@ def handle_type(command):
 def main():
     while True:
         sys.stdout.write("$ ")
-        command = input().split(maxsplit=1)
+        inp = input()
+        command = inp.split(maxsplit=1)
         cmd=""
         subcmd=""
         cmdlen = len(command)
@@ -55,7 +56,7 @@ def main():
             if full_path:
                 # find a way to execute that executable on that path , and also pass the args that are present in subcmd
                 # print("command looks like this:",command)
-                res = subprocess.run(cmd,subcmd,capture_output=True,text=True)
+                res = subprocess.run(inp.split(),capture_output=True,text=True)
                 print(res.stdout)
 
             else:
