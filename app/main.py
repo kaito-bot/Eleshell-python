@@ -1,6 +1,6 @@
 import sys
 import os
-
+import subprocess
 builtins = ["exit","echo","type"]
 def find_executable(subcommand):
     paths = os.environ.get("PATH").split(os.pathsep)
@@ -50,7 +50,16 @@ def main():
              else:
                  continue
         else:
-            print(f"{cmd}: command not found")
+            # check if the command is executable by calling the find_executable()
+            full_path = find_executable(cmd)
+            if full_path:
+                # find a way to execute that executable on that path , and also pass the args that are present in subcmd
+                print("command looks like this:",command)
+                res = subprocess.run([command],capture_output=True,text=True)
+                print(res.stdout)
+
+            else:
+                print(f"{cmd}: command not found")
 
 
 
