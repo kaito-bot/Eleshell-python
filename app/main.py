@@ -1,7 +1,7 @@
 import sys
 import os
 import subprocess
-builtins = ["exit","echo","type"]
+builtins = ["exit","echo","type","pwd"]
 def find_executable(subcommand):
     paths = os.environ.get("PATH").split(os.pathsep)
     for path in paths:
@@ -50,6 +50,10 @@ def main():
                 handle_type(subcmd)
              else:
                  continue
+        elif cmd == "pwd":
+            cur_dir = os.getcwd()
+            print(cur_dir)
+
         else:
             # check if the command is executable by calling the find_executable()
             full_path = find_executable(cmd)
