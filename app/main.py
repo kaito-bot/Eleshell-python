@@ -64,7 +64,7 @@ def main():
                 os.chdir(subcmd)
 
             else:
-                print(f"cd:{subcmd}: No such file or directory")
+                print(f"cd: {subcmd}: No such file or directory")
 
         else:
             # check if the command is executable by calling the find_executable()
