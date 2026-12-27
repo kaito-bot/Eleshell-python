@@ -61,8 +61,9 @@ def main():
         elif cmd=="cd":
             if subcmd == "~":
                 homepath = os.environ.get("HOME")
-                print("control did reach here")
+                # print("control did reach here")
                 os.chdir(homepath)
+                continue
             exists = find_path(subcmd)
             if exists:
                 os.chdir(subcmd)
