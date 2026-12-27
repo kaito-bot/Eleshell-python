@@ -22,6 +22,10 @@ def handle_type(command):
         else:
             print(f"{subcommand}: not found")
 
+def find_path(abspath):
+    if os.path.isfile(abspath) or os.path.isdir(abspath):
+        return True
+    return False
 
 def main():
     while True:
@@ -53,6 +57,14 @@ def main():
         elif cmd == "pwd":
             cur_dir = os.getcwd()
             print(cur_dir)
+
+        elif cmd=="cd":
+            exists = find_path(subcmd)
+            if exists:
+                os.chdir(subcmd)
+
+            else:
+                print(f"cd:{subcmd}: No such file or directory")
 
         else:
             # check if the command is executable by calling the find_executable()
