@@ -26,12 +26,14 @@ def handle_echo(command):
     parsestr=""
     if command[0]=="'":
         parsestr = command.split("'")
+        echostr=""
+        for str in parsestr:
+            echostr+=str
+        print(echostr)
     else:
-        parsestr = command.split()
-    echostr=""
-    for str in parsestr:
-        echostr+=str
-    print(echostr)
+        parsestr = command.split(" ")
+        print(parsestr)
+
 
 
 def find_path(abspath):
