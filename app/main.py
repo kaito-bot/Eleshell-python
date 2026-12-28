@@ -31,8 +31,8 @@ def handle_echo(command):
             echostr+=str
         print(echostr)
     else:
-        parsestr = command.split(" ")
-        print(parsestr)
+        echostr = " ".join(command.split())
+        print(echostr)
 
 
 
