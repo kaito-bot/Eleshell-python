@@ -56,7 +56,6 @@ def main():
         else:
             cmd = command[0]
             subcmd = command[1].strip()
-            print("cat debug",subcmd)
         if cmd == "exit":
             break
         elif cmd == "echo":
