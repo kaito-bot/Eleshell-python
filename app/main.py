@@ -91,7 +91,13 @@ def main():
                 if subcmd[0]=="'":
                     subcmdlst =subcmd.split("'")
                     subcmdlst.insert(0,cmd)
-                    print("subcmdlst",subcmdlst)
+                    itemlst=[]
+                    for item in subcmdlst :
+                        if item==" ":
+                            continue
+                        else:
+                            itemlst.append(item)
+                    print("itemlst",itemlst)
                     subprocess.run(subcmdlst)
                 else:
                     subprocess.run(inp.split())
