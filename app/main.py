@@ -90,9 +90,9 @@ def main():
             if full_path:
                 if subcmd[0]=="'":
                     subcmdlst =subcmd.split("'")
-                    commandlst = subcmdlst.insert(0,cmd)
-                    print("commandlst",commandlst)
-                    subprocess.run(commandlst)
+                    subcmdlst.insert(0,cmd)
+                    print("subcmdlst",subcmdlst)
+                    subprocess.run(subcmdlst)
                 else:
                     subprocess.run(inp.split())
             else:
