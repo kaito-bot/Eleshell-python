@@ -93,7 +93,7 @@ def main():
                     subcmdlst.insert(0,cmd)
                     itemlst=[]
                     for item in subcmdlst :
-                        if item==" ":
+                        if item==" " or item=="":
                             continue
                         else:
                             itemlst.append(item)
