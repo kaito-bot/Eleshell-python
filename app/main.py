@@ -21,6 +21,13 @@ def handle_type(command):
             print(f"{subcommand} is {full_path}")
         else:
             print(f"{subcommand}: not found")
+def handle_echo(command):
+    parsestr = command.split("'")
+    echostr=""
+    for str in parsestr:
+        echostr+=str
+    print(echostr)
+
 
 def find_path(abspath):
     if os.path.isfile(abspath) or os.path.isdir(abspath):
@@ -48,7 +55,7 @@ def main():
             if cmdlen==1:
                 continue
             else:
-                print(subcmd)
+                handle_echo(subcmd)
         elif cmd =="type":
              if len(command)==2:
                 handle_type(subcmd)
