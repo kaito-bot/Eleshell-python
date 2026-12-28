@@ -21,8 +21,13 @@ def handle_type(command):
             print(f"{subcommand} is {full_path}")
         else:
             print(f"{subcommand}: not found")
+
 def handle_echo(command):
-    parsestr = command.split("'")
+    parsestr=""
+    if command[0]=="'":
+        parsestr = command.split("'")
+    else:
+        parsestr = command.split()
     echostr=""
     for str in parsestr:
         echostr+=str
