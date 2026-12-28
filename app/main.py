@@ -97,8 +97,8 @@ def main():
                             continue
                         else:
                             itemlst.append(item)
-                    print("itemlst",itemlst)
-                    subprocess.run(subcmdlst)
+                    # print("itemlst",itemlst)
+                    subprocess.run(itemlst)
                 else:
                     subprocess.run(inp.split())
             else:
