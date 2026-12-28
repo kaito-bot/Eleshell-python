@@ -88,7 +88,10 @@ def main():
             # check if the command is executable by calling the find_executable()
             full_path = find_executable(cmd)
             if full_path:
-                subprocess.run(inp.split())
+                if subcmd[0]=="'":
+                    subprocess.run(inp.split("'"))
+                else:
+                    subprocess.run(inp.split())
             else:
                 print(f"{cmd}: command not found")
 
