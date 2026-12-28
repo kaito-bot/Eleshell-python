@@ -89,7 +89,7 @@ def main():
             full_path = find_executable(cmd)
             if full_path:
                 if subcmd[0]=="'":
-                    print(inp.split("'"))
+                    print(subcmd.split("'"))
                     subprocess.run(inp.split("'"))
                 else:
                     subprocess.run(inp.split())
